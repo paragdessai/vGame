@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>🎉 Welcome Vihaan — Super Learning Lab (by Parag)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🎉 Welcome Vihaan — Super Learning Lab</h1>
+        <div class="subtitle">Designed with love by Parag for my Vihaan</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btn-admin">👨‍👩‍👦 Parent Controls</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left Nav -->
+      <aside class="card sidenav" aria-label="Games Navigation">
+        <div class="nav-title">🎮 Games</div>
+        <div class="nav" id="left-nav">
+          <button id="nav-letters" aria-current="true">🔤 Letters <span class="lock-ico" data-lock="letters"></span></button>
+          <button id="nav-phonics">🔊 Phonics <span class="lock-ico" data-lock="phonics"></span></button>
+          <button id="nav-numbers">🔢 Numbers <span class="lock-ico" data-lock="numbers"></span></button>
+          <button id="nav-math">➕ Picture Math <span class="lock-ico" data-lock="math"></span></button>
+          <button id="nav-patterns">🔁 Patterns <span class="lock-ico" data-lock="patterns"></span></button>
+          <button id="nav-missing">🧩 Missing # <span class="lock-ico" data-lock="missing"></span></button>
+          <button id="nav-shapes">🟦 Pick Shape <span class="lock-ico" data-lock="shapes"></span></button>
+          <button id="nav-shapefit">🧲 Shape Fit <span class="lock-ico" data-lock="shapefit"></span></button>
+          <button id="nav-pictures">🖼️ Pictures <span class="lock-ico" data-lock="pictures"></span></button>
+          <button id="nav-lego">🧱 LEGO Count <span class="lock-ico" data-lock="lego"></span></button>
+          <button id="nav-avengers">🦸 Super Heros (photos) <span class="lock-ico" data-lock="avengers"></span></button>
+          <button id="nav-pong">🏓 Ping Pong <span class="lock-ico" data-lock="pong"></span></button>
+          <button id="nav-maze">🧭 Maze <span class="lock-ico" data-lock="maze"></span></button>
+          <button id="nav-listen">🎧 Listening Game <span class="lock-ico" data-lock="listen"></span></button>
+        </div>
+      </aside>
+
+      <!-- Main Game -->
+      <section class="card game" aria-label="Game">
+        <div class="prompt" id="prompt">Press ▶️ Start to play! (Tip: 1–4 keys pick options)</div>
+
+        <div class="timer" id="timer">
+          <div class="bar" id="timerBar"></div>
+          <span id="timerText">60s</span>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <!-- Shape Fit UI -->
+        <div id="shapeFit" class="hidden">
+          <div class="shape-wrap">
+            <div class="dropzone" id="dropzone">
+              <canvas id="silhouette" width="200" height="200" class="silhouette"></canvas>
+            </div>
+            <div class="pieces" id="pieces"></div>
+          </div>
+          <div class="mini">Rotate with ↻ / ↺ then drag onto the big outline.</div>
+        </div>
+
+        <!-- Avengers uploader (local only) -->
+        <div id="avengerUploader" class="hidden">
+          <div class="uploader" id="uploader"></div>
+          <div class="mini">Add JPG/PNG for each hero. Images stay in your browser (local only).</div>
+        </div>
+
+        <!-- Ping Pong -->
+        <div id="pongWrap" class="hidden canvas-wrap">
+          <canvas id="pongCanvas" width="720" height="420" class="responsive" style="background:#0b1220"></canvas>
+          <div style="margin-top:10px;display:flex;gap:10px;justify-content:center">
+            <button class="btn secondary" id="pongStart">▶️ Play</button>
+            <button class="btn" id="pongPause">⏸️ Pause</button>
+            <button class="btn ghost" id="pongReset">🔄 Reset</button>
+          </div>
+          <div class="mini">Move the mouse up/down (or Arrow keys) to hit the ball.</div>
+        </div>
+
+        <!-- Maze -->
+        <div id="mazeWrap" class="hidden canvas-wrap">
+          <canvas id="mazeCanvas" width="720" height="420" class="responsive" style="background:#0b1220"></canvas>
+          <div style="margin-top:10px;display:flex;gap:10px;justify-content:center">
+            <button class="btn secondary" id="mazeStart">▶️ New Maze</button>
+            <button class="btn ghost" id="mazeReset">🔄 Reset Player</button>
+          </div>
+          <div class="mini">Use Arrow keys to reach the ⭐ goal! (Timer: 5 minutes)</div>
+        </div>
+
+        <!-- Listening Game -->
+        <div id="listenUI" class="hidden"></div>
+
+        <div class="controls">
+          <div>
+            <button class="btn secondary" id="btn-start">▶️ Start</button>
+            <button class="btn ghost" id="btn-next" disabled>Next ➡️ (Enter)</button>
+          </div>
+          <div>
+            <button class="btn" id="btn-restart">🔄 Restart</button>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </section>
+
+      <!-- Dashboard -->
+      <aside class="card dash" aria-label="Scoreboard">
+        <h2>📊 Score & Records</h2>
+        <div class="stats">
+          <div class="stat"><div class="label">Score</div><div class="value" id="stat-score">0</div></div>
+          <div class="stat"><div class="label">Correct / Total</div><div class="value" id="stat-ct">0 / 0</div></div>
+          <div class="stat"><div class="label">Accuracy</div><div class="value" id="stat-acc">0%</div></div>
+          <div class="stat"><div class="label">Streak</div><div class="value" id="stat-streak">0</div></div>
+          <div class="stat"><div class="label">Best Streak</div><div class="value" id="stat-beststreak">0</div></div>
+          <div class="stat"><div class="label">High Score</div><div class="value" id="stat-high">0</div></div>
+        </div>
+        <div class="chips" id="recent"></div>
+        <div class="controls" style="margin-top:12px">
+          <button class="btn ghost" id="btn-reset">🧹 Reset Records</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <!-- Parent Controls Modal -->
+  <div id="parentModal" class="modal hidden" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <header>
+        <div style="font-weight:900">Parent Controls</div>
+        <button class="btn ghost" id="closeParentModal" aria-label="Close">&times;</button>
+      </header>
+      <main>
+        <div class="fieldset">
+          <label class="inline" for="parentPassword">Set/Change Password:</label>
+          <input type="password" id="parentPassword" autocomplete="new-password" placeholder="Enter new password">
+          <button class="btn secondary" id="setParentPwBtn">Save Password</button>
+          <div class="mini" style="margin-top:6px;">(Required for unlocking screen & locked games)</div>
+        </div>
+
+        <div class="fieldset">
+          <div style="font-weight:900;margin-bottom:8px">Game Locks</div>
+          <div id="gameLocks"></div>
+        </div>
+
+        <div class="fieldset">
+          <label class="inline" for="screenLimit">Set Screen Limit (minutes):</label>
+          <input type="number" id="screenLimit" min="1" max="180" value="20" style="width:80px;display:inline-block">
+          <button class="btn secondary" id="setScreenBtn">Start Timer</button>
+          <button class="btn ghost" id="clearScreenBtn">Clear Timer</button>
+          <div id="screenCountdownHint" class="mini" style="margin-top:6px"></div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <button class="btn" id="closeParentModal2">Done</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Single screen-lock overlay (no overlap) -->
+  <div id="screenLockOverlay" class="hidden" aria-hidden="true">
+    <div class="box">
+      <div id="screenLockMsg" style="font-size:1.4rem;margin-bottom:10px;">⏳ Screen Locked</div>
+      <div id="screenLockSub" class="mini" style="margin-bottom:12px"></div>
+      <div id="unlockArea">
+        <button class="btn" id="unlockBtn">Unlock (Parent)</button>
+        <div id="unlockPrompt" class="hidden" style="margin-top:10px">
+          <input type="password" id="unlockPw" placeholder="Parent password">
+          <button class="btn secondary" id="unlockConfirm">Confirm</button>
+        </div>
+        <div id="unlockFail" style="color:#dc2626;font-weight:800;margin-top:10px;display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="games.js"></script>
+  <script src="parental.js"></script>
+</body>
+</html>
